@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SchemeSetu helps people understand government schemes, eligibility and application processes.">
+<title>SchemeSetu | Government Schemes, Made Simple</title>
+<style>
+:root {
+  --green:#293c2e;
+  --terracotta:#c56b45;
+  --ivory:#f7f1e5;
+  --gold:#d9a441;
+  --sand:#e8e0d1;
+  --ink:#292a25;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
+header{background:var(--green);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-family:Georgia,serif;font-size:27px;font-weight:bold}
+.brand span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:14px}
+nav a{color:white;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{color:var(--gold)}
+select,button,input,textarea{font:inherit}
+select{padding:8px;border-radius:7px;border:1px solid var(--sand)}
+.hero{padding:65px 7%;background:linear-gradient(120deg,var(--green),#465b43);color:white}
+.hero h1{font: bold clamp(34px,6vw,58px) Georgia,serif;max-width:700px;line-height:1.15;margin:0 0 18px}
+.hero p{max-width:650px;font-size:18px}
+.btn{background:var(--terracotta);color:white;padding:12px 20px;border:0;border-radius:7px;cursor:pointer;font-weight:bold}
+.btn:hover{opacity:.88}
+.btn.secondary{background:var(--green)}
+main{max-width:1120px;margin:auto;padding:35px 5%}
+h2{font: bold 30px Georgia,serif;color:var(--green)}
+h3{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border:1px solid var(--sand);border-radius:13px;padding:21px;box-shadow:0 3px 12px #292a2510}
+.card p{font-size:14px}
+.tag{display:inline-block;background:#f5e6d8;color:#8d472e;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+section{margin-bottom:42px}
+input,textarea{width:100%;padding:12px;border:1px solid #c9c0b0;border-radius:7px;margin:7px 0 15px;background:white}
+label{font-weight:bold;font-size:14px}
+.page{display:none}
+.page.active{display:block}
+footer{background:var(--green);color:white;padding:28px 7%;text-align:center}
+footer a{color:#f2ce83}
+.notice{background:#fff0d5;border-left:4px solid var(--gold);padding:13px;margin:15px 0;font-size:13px}
+.result{padding:15px;background:#edf2e9;border-radius:8px;margin-top:12px}
+.small{font-size:12px;color:#6d6b62}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Scheme<span>Setu</span></div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('finder')">Find Schemes</a>
+    <a onclick="showPage('eligibility')">Eligibility</a>
+    <a onclick="showPage('women')">Women</a>
+    <a onclick="showPage('business')">Business</a>
+    <a onclick="showPage('about')">About</a>
+  </nav>
+  <select id="language" onchange="changeLanguage()">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="gu">ગુજરાતી</option>
+  </select>
+</header>
+
+<div id="home" class="page active">
+  <div class="hero">
+    <span class="tag">INFORMATION FOR EVERYONE</span>
+    <h1 id="heroTitle">Government Schemes, Made Simple.</h1>
+    <p id="heroText">Discover government schemes, understand eligibility, prepare documents and learn how to apply — all in one place.</p>
+    <button class="btn" onclick="showPage('finder')">Explore Schemes →</button>
+  </div>
+  <main>
+    <section>
+      <h2>How SchemeSetu Helps</h2>
+      <div class="grid">
+        <div class="card"><h3>🔎 Find Schemes</h3><p>Explore scheme information by category and beneficiary.</p></div>
+        <div class="card"><h3>✓ Check Eligibility</h3><p>Use an illustrative eligibility checker to understand possible criteria.</p></div>
+        <div class="card"><h3>📄 Document Guide</h3><p>Learn which documents may be needed for applications.</p></div>
+        <div class="card"><h3>🌐 Easy Language</h3><p>Explore key website information in English, Hindi and Gujarati.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Explore by Category</h2>
+      <div class="grid">
+        <div class="card"><h3>🎓 Students</h3><p>Education and learning resources.</p></div>
+        <div class="card"><h3>👩 Women</h3><p>Women entrepreneurship resources.</p></div>
+        <div class="card"><h3>🌾 Farmers</h3><p>Farmer support information.</p></div>
+        <div class="card"><h3>🏪 Small Businesses</h3><p>Business and MSME guidance.</p></div>
+      </div>
+    </section>
+    <div class="notice">DEMO WEBSITE: Scheme entries currently shown are fictional examples, not real government schemes.</div>
+  </main>
+</div>
+
+<div id="finder" class="page">
+<main>
+  <h2>Scheme Finder</h2>
+  <p>Search the demonstration scheme directory.</p>
+  <input id="search" placeholder="Search schemes or categories..." oninput="renderSchemes()">
+  <div class="grid" id="schemeList"></div>
+</main>
+</div>
+
+<div id="eligibility" class="page">
+<main>
+  <h2>Illustrative Eligibility Checker</h2>
+  <p>Answer these sample questions to explore the demonstration tool.</p>
+  <label>Age</label>
+  <input id="age" type="number" min="1" max="120" placeholder="Enter your age">
+  <label>State</label>
+  <select id="state"><option>Gujarat</option><option>Other Indian state</option></select>
+  <label>Category</label>
+  <select id="category"><option>Student</option><option>Women entrepreneur</option><option>Farmer</option><option>Small business</option></select>
+  <button class="btn" onclick="checkEligibility()">Check Demo Result</button>
+  <div id="eligibilityResult"></div>
+  <div class="notice">This is a demonstration only. It does not determine eligibility for any real government benefit.</div>
+</main>
+</div>
+
+<div id="women" class="page">
+<main>
+  <h2>Women Entrepreneurs</h2>
+  <p>Explore basic information and resources for women interested in starting or growing a business.</p>
+  <div class="grid">
+    <div class="card"><h3>Start a Business</h3><p>Understand basic planning, registration and business documentation.</p></div>
+    <div class="card"><h3>Prepare a Business Plan</h3><p>Identify customers, costs, products and goals.</p></div>
+    <div class="card"><h3>Explore Official Resources</h3><p><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener">Startup India</a></p></div>
+  </div>
+</main>
+</div>
+
+<div id="business" class="page">
+<main>
+  <h2>Small Business Guide</h2>
+  <div class="grid">
+    <div class="card"><h3>Udyam Registration</h3><p>Learn about MSME registration through the official portal.</p><a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener">Official Udyam Portal →</a></div>
+    <div class="card"><h3>GST Information</h3><p>Explore registration and tax information.</p><a href="https://www.gst.gov.in/" target="_blank" rel="noopener">Official GST Portal →</a></div>
+    <div class="card"><h3>Startup Resources</h3><p>Find startup learning and support resources.</p><a href="https://www.startupindia.gov.in/" target="_blank" rel="noopener">Startup India →</a></div>
+  </div>
+  <h3>Basic Document Checklist</h3>
+  <p>□ Identity documents, where officially required</p>
+  <p>□ Business address proof, where required</p>
+  <p>□ Business plan, if requested</p>
+  <p>□ Bank details, only on the official application portal when required</p>
+</main>
+</div>
+
+<div id="summariser" class="page">
+<main>
+  <h2>Scheme Information Summariser</h2>
+  <p>Paste information to receive a demonstration summary.</p>
+  <textarea id="summaryInput" rows="6" placeholder="Paste scheme information here..."></textarea>
+  <button class="btn" onclick="summarise()">Create Demo Summary</button>
+  <div id="summaryResult"></div>
+  <div class="notice">This is a fixed demonstration, not a real AI analysis. Verify information with the official source.</div>
+</main>
+</div>
+
+<div id="about" class="page">
+<main>
+  <h2>About SchemeSetu</h2>
+  <p>SchemeSetu is an independent information platform concept designed to make public scheme information easier to understand and navigate.</p>
+  <p>Our goal is to help citizens and small businesses discover relevant information, understand application processes and find official resources.</p>
+  <h3>Our Vision</h3>
+  <p>Bridging People with Public Services.</p>
+  <h3>Our Principles</h3>
+  <p>Clear information • Accessibility • Transparency • Official-source verification</p>
+</main>
+</div>
+
+<div id="contact" class="page">
+<main>
+  <h2>Contact</h2>
+  <p>Try the demonstration contact form. Your message will not be sent or stored.</p>
+  <label>Your name</label><input id="contactName" placeholder="Your name">
+  <label>Your message</label><textarea id="contactMessage" rows="4" placeholder="Write your message..."></textarea>
+  <button class="btn" onclick="contactDemo()">Submit Demo</button>
+  <div id="contactResult"></div>
+</main>
+</div>
+
+<footer>
+  <div class="brand">Scheme<span>Setu</span></div>
+  <p>Bridging People with Public Services.</p>
+  <p><a href="javascript:showPage('summariser')">Demo Summariser</a> · <a href="javascript:showPage('contact')">Contact</a></p>
+  <p class="small" style="color:#eee">SchemeSetu is an independent information platform. It is not affiliated with or endorsed by any government department.</p>
+  <p class="small" style="color:#eee">Demonstration version. Verify scheme details on official government portals.</p>
+</footer>
+
+<script>
+const schemes=[
+ {name:"Demo Education Scheme A",category:"Student",state:"Gujarat"},
+ {name:"Demo Women Entrepreneurship Scheme B",category:"Women entrepreneur",state:"Gujarat"},
+ {name:"Demo Farmer Support Scheme C",category:"Farmer",state:"Gujarat"},
+ {name:"Demo Small Business Scheme D",category:"Small business",state:"Central"}
+];
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+function renderSchemes(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.getElementById("schemeList").innerHTML=schemes.filter(s=>(s.name+" "+s.category+" "+s.state).toLowerCase().includes(q)).map(s=>`
+ <div class="card"><span class="tag">DEMO DATA</span><h3>${s.name}</h3><p>Category: ${s.category}</p><p>Region: ${s.state}</p><p><strong>Not a real government scheme.</strong></p></div>`).join("") || "<p>No matching demo entries.</p>";
+}
+function checkEligibility(){
+ const age=Number(document.getElementById("age").value);
+ const cat=document.getElementById("category").value;
+ const result=document.getElementById("eligibilityResult");
+ if(!age||age<1||age>120){result.innerHTML="<p>Please enter a valid age.</p>";return;}
+ result.innerHTML=`<div class="result"><strong>Demonstration result</strong><p>Your selected category is ${cat}. This prototype can demonstrate category filtering only. It cannot confirm eligibility for real schemes.</p></div>`;
+}
+function summarise(){
+ const t=document.getElementById("summaryInput").value.trim();
+ document.getElementById("summaryResult").innerHTML=t?`<div class="result"><strong>Demo summary</strong><p>You entered ${t.length} characters. Real AI summarisation is not connected in this prototype.</p></div>`:"<p>Please paste some text first.</p>";
+}
+function contactDemo(){
+ const n=document.getElementById("contactName").value.trim();
+ const m=document.getElementById("contactMessage").value.trim();
+ document.getElementById("contactResult").innerHTML=n&&m?'<div class="result">Demo only: Your message has not been sent or stored. SchemeSetu is currently a prototype and is not monitored by any government department.</div>':"<p>Please enter your name and message.</p>";
+}
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ const text={
+ en:["Government Schemes, Made Simple.","Discover government schemes, understand eligibility, prepare documents and learn how to apply — all in one place.","Explore Schemes →"],
+ hi:["सरकारी योजनाएं, अब आसान।","सरकारी योजनाओं को जानें, पात्रता समझें और आवेदन प्रक्रिया के बारे में जानकारी प्राप्त करें।","योजनाएं देखें →"],
+ gu:["સરકારી યોજનાઓ, હવે સરળ.","સરકારી યોજનાઓ વિશે જાણો, પાત્રતા સમજો અને અરજી પ્રક્રિયાની માહિતી મેળવો.","યોજનાઓ જુઓ →"]
+ }[lang];
+ document.getElementById("heroTitle").textContent=text[0];
+ document.getElementById("heroText").textContent=text[1];
+ document.querySelector(".hero .btn").textContent=text[2];
+}
+renderSchemes();
+</script>
+</body>
+</html>

@@ -238,5 +238,23 @@ function changeLanguage(){
 }
 renderSchemes();
 </script>
+
+<!-- New Supabase connection -->
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://orviuvmmxxxciwypcoec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RGWwZgNk_NVeYEV4pa6BLw_gWbbheyJ';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+window.supabaseClient = supabase;
+console.log('SchemeSetu connected');
+</script>
+
 </body>
 </html>

@@ -173,7 +173,7 @@ footer p { margin:7px 0; }
 <section class="soft" id="finder">
   <h2 class="section-title">Scheme Finder</h2>
   <p class="section-intro">Search the scheme information available on SchemeSetu.</p>
-  <input id="schemeSearch" type="search" placeholder="Search by scheme name or category..." oninput="searchSchemes()">
+  <input id="schemeSearch" type="search" placeholder="Search by scheme name or category...">
   <div class="grid" id="schemeResults">
     <div class="card"><h3>Scheme information will appear here</h3><p>Search the available scheme database.</p></div>
   </div>
@@ -347,6 +347,81 @@ function checkEligibility() {
 
 /* Show available demonstration data on page load */
 displaySchemes(schemeData);
+</script>
+  <script type="module">
+import { createClient } from
+  'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://orviuvmmxxxciwypcoec.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RGWwZgNk_NVeYEV4pa6BLw_gWbbheyJ';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadVerifiedSchemes() {
+  const container = document.getElementById('schemeResults');
+
+  container.innerHTML = '<div class="card">Loading verified schemes...</div>';
+
+  const { data, error } = await supabase
+    .from('schemes')
+    .select('scheme_name, government_level, department, category, description, benefits, eligibility, official_url')
+    .eq('verification_status', 'verified')
+    .eq('is_published', true);
+
+  if (error) {
+    console.error('Database error:', error);
+    container.innerHTML =
+      '<div class="card">Unable to load scheme information. Please try again later.</div>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML =
+      '<div class="card"><h3>No verified schemes published yet</h3><p>Verified government scheme information will appear here once added to the database.</p></div>';
+    return;
+  }
+
+  function escapeHTML(value) {
+    return String(value || '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+  }
+
+  container.innerHTML = data.map(scheme => `
+    <div class="card">
+      <h3>${escapeHTML(scheme.scheme_name)}</h3>
+      <p><strong>Government:</strong> ${escapeHTML(scheme.government_level)}</p>
+      <p><strong>Department:</strong> ${escapeHTML(scheme.department)}</p>
+      <p><strong>Category:</strong> ${escapeHTML(scheme.category)}</p>
+      <p>${escapeHTML(scheme.description)}</p>
+      <p><strong>Benefits:</strong> ${escapeHTML(scheme.benefits)}</p>
+      <p><strong>Eligibility:</strong> ${escapeHTML(scheme.eligibility)}</p>
+      ${scheme.official_url && /^https?:\/\//i.test(scheme.official_url)
+        ? `<a href="${escapeHTML(scheme.official_url)}" target="_blank" rel="noopener noreferrer">Official information</a>`
+        : ''}
+    </div>
+  `).join('');
+
+  const search = document.getElementById('schemeSearch');
+
+  search.addEventListener('input', () => {
+    const term = search.value.trim().toLowerCase();
+
+    container.querySelectorAll('.card').forEach(card => {
+      card.style.display =
+        card.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+}
+
+loadVerifiedSchemes();
 </script>
 </body>
 </html>
